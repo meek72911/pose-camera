@@ -1,0 +1,39 @@
+buildscript {
+    repositories {
+        if (System.getenv('BUILD_MIRROR')) { maven { url System.getenv('BUILD_MIRROR') } }
+        else { google(); mavenCentral() }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.9.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+repositories {
+    if (System.getenv('BUILD_MIRROR')) { maven { url System.getenv('BUILD_MIRROR') } }
+    else { google(); mavenCentral() }
+}
+android {
+    namespace 'dev.pose'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.pose.sarthak'
+        minSdk 29
+        targetSdk 35
+        versionCode 2
+        versionName '1.1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+    implementation 'androidx.activity:activity-ktx:1.9.3'
+    ['camera-camera2','camera-lifecycle','camera-view'].each {
+        implementation "androidx.camera:$it:1.4.2"
+    }
+    testImplementation 'junit:junit:4.13.2'
+}
